@@ -14,11 +14,11 @@
 <meta property="og:description" content="A private recording retreat on the Costa Rican Pacific coast. 12,500 sq ft, 7 en-suites, whale watching deck, Tiki Bar and direct beach access &mdash; with a fully equipped recording studio.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Palacio Musical Studio">
-<meta property="og:image" content="images/Studio/studio-01.webp">
+<meta property="og:image" content="images/Studio/studio-10.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Palacio Musical Studio &mdash; Stay. Create. Record.">
 <meta name="twitter:description" content="12,500 sq ft beachfront villa with professional recording studio in Tambor, Costa Rica.">
-<link rel="preload" as="image" href="images/Studio/studio-01.webp">
+<link rel="preload" as="image" href="images/Studio/studio-10.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
@@ -159,7 +159,7 @@ section{padding:140px 7vw}
 .hero-bg-w{position:absolute;inset:0;overflow:hidden}
 .hero-bg{width:100%;height:100%;object-fit:cover;transform:scale(1.09);transition:transform 20s var(--ease)}
 .hero-bg.ldd{transform:scale(1.02)}
-.hero-veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,4,3,.97) 0%,rgba(5,4,3,.62) 36%,rgba(5,4,3,.2) 68%,rgba(5,4,3,.06) 100%),linear-gradient(90deg,rgba(5,4,3,.58) 0%,transparent 62%);z-index:1}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,3,.62) 0%,rgba(5,4,3,0) 24%),linear-gradient(0deg,rgba(5,4,3,.97) 0%,rgba(5,4,3,.7) 38%,rgba(5,4,3,.38) 68%,rgba(5,4,3,.3) 100%),linear-gradient(90deg,rgba(5,4,3,.7) 0%,rgba(5,4,3,.1) 70%);z-index:1}
 .film-bar{position:absolute;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;font-family:var(--sans);font-size:7.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(242,204,122,.36);opacity:0;transition:opacity .9s .5s}
 body.ldd .film-bar{opacity:1}
 .film-bar-top{top:0;height:50px;border-bottom:1px solid rgba(255,255,255,.03)}
@@ -309,17 +309,29 @@ body.ldd .scroll-cue{opacity:1}
 .vtag:hover{background:rgba(196,146,46,.1)}
 .vbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 
-/* Villa slider */
-.vslider{position:relative;margin:0 -7vw;overflow:hidden}
-.vslider-track{display:flex;transition:transform .7s cubic-bezier(.77,0,.18,1)}
-.vslider-slide{flex:0 0 100%;position:relative;cursor:pointer}
-.vslider-slide img{width:100%;height:560px;object-fit:cover;display:block;transition:transform 1s var(--ease);pointer-events:none}
-.vslider-slide:hover img{transform:scale(1.03)}
-.vslider-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:4;background:rgba(5,4,3,.62);border:1px solid var(--line2);color:var(--ink);width:52px;height:52px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s,border-color .3s;backdrop-filter:blur(8px)}
-.vslider-slide:hover .gi-ov{opacity:1}
-.vslider-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:4;background:rgba(5,4,3,.62);border:1px solid var(--line2);color:var(--ink);width:52px;height:52px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s,border-color .3s;backdrop-filter:blur(8px)}
-.vslider-arr:hover{background:var(--gold);border-color:var(--gold);color:#050403}.vslider-prev{left:7vw}.vslider-next{right:7vw}
-.vslider-count{position:absolute;bottom:16px;right:calc(7vw + 18px);font-family:var(--sans);font-size:8px;letter-spacing:.22em;color:var(--muted);background:rgba(5,4,3,.76);padding:6px 12px;border:1px solid var(--line2)}
+/* Villa gallery: uncropped stage + thumbnail strip */
+.vslider{position:relative;margin:0 auto;max-width:1400px}
+.vgal-stage{position:relative;overflow:hidden;background:#000;border:1px solid var(--line2)}
+.vslider-track{display:flex;transition:transform .8s var(--ease-expo)}
+.vslider .vslider-slide{flex:0 0 100%;height:auto;position:relative;overflow:hidden;cursor:zoom-in;aspect-ratio:16/9;max-height:78vh;background:#050403}
+.vslider .vslider-slide::before{content:"";position:absolute;inset:-8%;background:var(--vbg) center/cover no-repeat;filter:blur(26px) brightness(.45) saturate(1.1)}
+.vslider .vslider-slide img{position:relative;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;transition:transform 1.4s var(--ease)}
+.vslider .vslider-slide.gi:hover img{transform:scale(1.015);filter:none}
+.vslider .hslabel{display:none}
+.vslider .vslider-slide .gi-ov{background:linear-gradient(0deg,rgba(5,4,3,.35),transparent 40%);align-items:flex-end;padding-bottom:22px}
+.vslider-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:4;background:rgba(5,4,3,.55);border:1px solid rgba(242,204,122,.28);color:var(--ink);width:54px;height:54px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s,border-color .3s,color .3s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.vslider-arr:hover{background:var(--gold);border-color:var(--gold);color:#050403}
+.vslider-prev{left:20px}.vslider-next{right:20px}
+.vgal-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 2px 16px}
+.vgal-cap{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.01em;color:var(--ink)}
+.vslider-count{font-family:var(--sans);font-size:9px;letter-spacing:.28em;color:var(--gold);white-space:nowrap}
+.vgal-thumbs{display:grid;grid-template-columns:repeat(12,1fr);gap:8px}
+.vgal-thumb{position:relative;display:block;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:16/10;overflow:hidden}
+.vgal-thumb img{width:100%;height:100%;object-fit:cover;opacity:.42;transition:opacity .4s,transform .8s var(--ease)}
+.vgal-thumb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold2);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-out)}
+.vgal-thumb:hover img{opacity:.8;transform:scale(1.06)}
+.vgal-thumb.on img{opacity:1}
+.vgal-thumb.on::after{transform:scaleX(1)}
 
 /* â”€â”€ Equipment â”€â”€ */
 .eq-sec{background:var(--bg2)}
@@ -357,8 +369,6 @@ body.ldd .scroll-cue{opacity:1}
 .gal-hdr h2{margin-top:18px}
 .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
 .gi{overflow:hidden;height:340px;position:relative;cursor:pointer}
-.gi:nth-child(1){grid-row:span 2}
-.gi:nth-child(6){grid-column:span 2}
 .gi img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .5s}
 .gi:hover img{transform:scale(1.07);filter:brightness(1.1)}
 .gi-ov{position:absolute;inset:0;background:rgba(5,4,3,.35);opacity:0;display:flex;align-items:center;justify-content:center;transition:opacity .4s;font-family:var(--sans);font-size:8.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--ink)}
@@ -441,11 +451,15 @@ footer{padding:48px 7vw;border-top:1px solid var(--line2);display:grid;grid-temp
   .q-text{font-size:clamp(24px,5.5vw,36px)}
   .villa-hd{grid-template-columns:1fr;gap:40px}
   .vslider{margin:0 -24px}
-  .vslider-slide img{height:72vw;min-height:260px}
-  .vslider-arr{width:44px;height:44px}
-  .vslider-prev{left:14px}
-  .vslider-next{right:14px}
-  .vslider-count{right:14px}
+  .vgal-stage{border-left:0;border-right:0}
+  .vslider .vslider-slide{aspect-ratio:4/3;max-height:none}
+  .vslider-arr{width:42px;height:42px}
+  .vslider-prev{left:10px}
+  .vslider-next{right:10px}
+  .vgal-bar{padding:16px 24px 12px}
+  .vgal-thumbs{display:flex;gap:6px;overflow-x:auto;padding:0 24px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .vgal-thumbs::-webkit-scrollbar{display:none}
+  .vgal-thumb{flex:0 0 84px}
   .eq-body{grid-template-columns:1fr}
   .eq-img-w{position:static;margin-bottom:40px}
   .eq-img-w img{aspect-ratio:16/9}
@@ -453,8 +467,6 @@ footer{padding:48px 7vw;border-top:1px solid var(--line2);display:grid;grid-temp
   .gear-grid{grid-template-columns:repeat(2,1fr)}
   .gal-grid{grid-template-columns:1fr 1fr;gap:2px}
   .gi{height:190px}
-  .gi:nth-child(1){grid-row:auto}
-  .gi:nth-child(6){grid-column:auto}
   .gal-hdr .btn{display:none}
   .cta-sec{min-height:auto}
   .cta-body{padding:72px 24px}
@@ -486,10 +498,12 @@ footer{padding:48px 7vw;border-top:1px solid var(--line2);display:grid;grid-temp
   .vtag{font-size:8px;padding:6px 11px}
   .vbtns{flex-direction:column;gap:10px}
   .vbtns .btn{width:100%;justify-content:center}
-  .vslider-slide img{height:80vw}
   .vslider-arr{width:38px;height:38px}
-  .vslider-prev{left:10px}
-  .vslider-next{right:10px}
+  .vslider{margin:0 -20px}
+  .vgal-bar{padding:14px 20px 10px}
+  .vgal-thumbs{padding:0 20px 4px}
+  .vslider-prev{left:8px}
+  .vslider-next{right:8px}
   .eq-item{gap:14px;padding:24px 0}
   .eq-n{font-size:26px;width:34px}
   .gear-grid{grid-template-columns:1fr}
@@ -510,6 +524,9 @@ footer{padding:48px 7vw;border-top:1px solid var(--line2);display:grid;grid-temp
   .hero-title{font-size:clamp(42px,16vw,64px)}
   .gal-grid{grid-template-columns:1fr}
   .gi{height:220px}
+  .vslider{margin:0 -16px}
+  .vgal-bar{padding:14px 16px 10px}
+  .vgal-thumbs{padding:0 16px 4px}
   .rcard-main{height:260px}
   .rcard-sub{height:190px}
   .studio-card{width:min(70vw,235px);right:5%}
@@ -587,7 +604,7 @@ footer{padding:48px 7vw;border-top:1px solid var(--line2);display:grid;grid-temp
 <!-- â•â• HERO â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section class="hero">
   <div class="hero-bg-w" id="heroBgW">
-    <img class="hero-bg" id="heroBg" src="images/Studio/studio-01.webp" alt="Palacio Musical beachfront villa at night, Tambor Costa Rica" loading="eager">
+    <img class="hero-bg" id="heroBg" src="images/Studio/studio-10.webp" alt="Palacio Musical Studio live room with grand piano, drums and acoustic treatment, Tambor Costa Rica" loading="eager">
   </div>
   <div class="hero-veil"></div>
   <div class="film-bar film-bar-top" aria-hidden="true">
@@ -726,7 +743,7 @@ footer{padding:48px 7vw;border-top:1px solid var(--line2);display:grid;grid-temp
   </div>
   <div class="r-cards">
     <div class="rcard rcard-main" data-r>
-      <img src="images/Studio/studio-05.webp" alt="Creative songwriting session at Palacio Musical">
+      <img src="images/Studio/studio-12.webp" alt="Lounge and guitar wall at Palacio Musical Studio">
       <div class="rcard-ov"></div>
       <div class="rcard-body">
         <span class="rcard-tag">Live together</span>
@@ -744,7 +761,7 @@ footer{padding:48px 7vw;border-top:1px solid var(--line2);display:grid;grid-temp
         </div>
       </div>
       <div class="rcard rcard-sub" data-r="2">
-        <img src="images/Studio/studio-08.webp" alt="Detailed monitoring at Palacio Musical Studio">
+        <img src="images/Studio/studio-07.webp" alt="Detailed monitoring at Palacio Musical Studio">
         <div class="rcard-ov"></div>
         <div class="rcard-body">
           <span class="rcard-tag">Listen closely</span>
@@ -796,6 +813,7 @@ footer{padding:48px 7vw;border-top:1px solid var(--line2);display:grid;grid-temp
     </div>
   </div>
   <div class="vslider" id="vslider" data-r="fade">
+    <div class="vgal-stage">
     <div class="vslider-track" id="vsliderTrack">
       <div class="vslider-slide gi" data-src="images/Villa/villa-01.webp" tabindex="0" role="button" aria-label="View villa photo"><img src="images/Villa/villa-01.webp" alt="Palacio Musical villa" loading="lazy"><span class="hslabel">The Villa</span><div class="gi-ov">View</div></div>
       <div class="vslider-slide gi" data-src="images/Villa/villa-02.webp" tabindex="0" role="button" aria-label="View villa photo"><img src="images/Villa/villa-02.webp" alt="Palacio Musical estate" loading="lazy"><span class="hslabel">The Estate</span><div class="gi-ov">View</div></div>
@@ -808,10 +826,16 @@ footer{padding:48px 7vw;border-top:1px solid var(--line2);display:grid;grid-temp
       <div class="vslider-slide gi" data-src="images/Villa/villa-09.webp" tabindex="0" role="button" aria-label="View villa photo"><img src="images/Villa/villa-09.webp" alt="Exterior" loading="lazy"><span class="hslabel">Exterior</span><div class="gi-ov">View</div></div>
       <div class="vslider-slide gi" data-src="images/Villa/villa-10.webp" tabindex="0" role="button" aria-label="View villa photo"><img src="images/Villa/villa-10.webp" alt="Decks" loading="lazy"><span class="hslabel">The Decks</span><div class="gi-ov">View</div></div>
       <div class="vslider-slide gi" data-src="images/Villa/villa-11.webp" tabindex="0" role="button" aria-label="View villa photo"><img src="images/Villa/villa-11.webp" alt="Whale watching deck" loading="lazy"><span class="hslabel">Whale Deck</span><div class="gi-ov">View</div></div>
+            <div class="vslider-slide gi" data-src="images/Villa/villa-13.webp" tabindex="0" role="button" aria-label="View villa photo"><img src="images/Villa/villa-13.webp" alt="Shaded terrace lounge with ocean breeze" loading="lazy"><span class="hslabel">The Terrace</span><div class="gi-ov">View</div></div>
     </div>
     <button class="vslider-arr vslider-prev" id="vsPrev" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
     <button class="vslider-arr vslider-next" id="vsNext" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
-    <div class="vslider-count" id="vsCount">1 / 11</div>
+          </div>
+          <div class="vgal-bar">
+            <span class="vgal-cap" id="vsCap"></span>
+            <span class="vslider-count" id="vsCount">1 / 12</span>
+          </div>
+          <div class="vgal-thumbs" id="vsThumbs" role="tablist" aria-label="Villa photos"></div>
   </div>
 </section>
 
@@ -918,24 +942,23 @@ footer{padding:48px 7vw;border-top:1px solid var(--line2);display:grid;grid-temp
     <a class="btn btn-outline" href="#inquire" data-r><span>Plan your session</span></a>
   </div>
   <div class="gal-grid" data-r="fade">
-    <div class="gi" data-src="images/Gear/gear-04.webp" tabindex="0" role="button" aria-label="View bass guitar photo">
-      <img src="images/Gear/gear-04.webp" alt="Bass guitar detail"><div class="gi-ov">View</div>
+    <div class="gi" data-src="images/Studio/studio-11.webp" tabindex="0" role="button" aria-label="View studio photo">
+      <img src="images/Studio/studio-11.webp" alt="Control room desk and live room" loading="lazy"><div class="gi-ov">View</div>
     </div>
-    <div class="gi" data-src="images/Gear/gear-05.webp" tabindex="0" role="button" aria-label="View guitars photo">
-      <img src="images/Gear/gear-05.webp" alt="Guitars and bass wall"><div class="gi-ov">View</div>
+    <div class="gi" data-src="images/Studio/studio-13.webp" tabindex="0" role="button" aria-label="View studio photo">
+      <img src="images/Studio/studio-13.webp" alt="Palacio Musical Studio control room" loading="lazy"><div class="gi-ov">View</div>
+    </div>
+    <div class="gi" data-src="images/Gear/gear-05.webp" tabindex="0" role="button" aria-label="View microphones photo">
+      <img src="images/Gear/gear-05.webp" alt="Neumann microphones in their case" loading="lazy"><div class="gi-ov">View</div>
     </div>
     <div class="gi" data-src="images/Gear/gear-06.webp" tabindex="0" role="button" aria-label="View drum kit photo">
-      <img src="images/Gear/gear-06.webp" alt="DW drum kit"><div class="gi-ov">View</div>
+      <img src="images/Gear/gear-06.webp" alt="DW drum kit" loading="lazy"><div class="gi-ov">View</div>
     </div>
+    <div class="gi" data-src="images/Gear/gear-04.webp" tabindex="0" role="button" aria-label="View bass guitar photo">
+      <img src="images/Gear/gear-04.webp" alt="Bass guitar detail" loading="lazy"><div class="gi-ov">View</div>
     </div>
-    <div class="gi" data-src="images/Studio/studio-03.webp" tabindex="0" role="button" aria-label="View microphone photo">
-      <img src="images/Studio/studio-03.webp" alt="Studio microphone"><div class="gi-ov">View</div>
-    </div>
-    <div class="gi" data-src="images/Studio/studio-04.webp" tabindex="0" role="button" aria-label="View studio monitors photo">
-      <img src="images/Studio/studio-04.webp" alt="Studio monitors"><div class="gi-ov">View</div>
-    </div>
-    <div class="gi" data-src="images/Studio/studio-09.webp" tabindex="0" role="button" aria-label="View studio photo">
-      <img src="images/Studio/studio-09.webp" alt="Palacio Musical Studio"><div class="gi-ov">View</div>
+    <div class="gi" data-src="images/Studio/studio-10.webp" tabindex="0" role="button" aria-label="View studio photo">
+      <img src="images/Studio/studio-10.webp" alt="Live room with grand piano and drums" loading="lazy"><div class="gi-ov">View</div>
     </div>
   </div>
 </section>
@@ -1217,8 +1240,34 @@ if(hs&&hw){
 var vsTrack=document.getElementById("vsliderTrack");
 var vsSlides=vsTrack?Array.from(vsTrack.querySelectorAll(".vslider-slide")):[];
 var vsCount=document.getElementById("vsCount");
+var vsCap=document.getElementById("vsCap");
+var vsThumbs=document.getElementById("vsThumbs");
+var vsThumbBtns=[];
 var vsCur=0;
-function vsGo(i){vsCur=(i+vsSlides.length)%vsSlides.length;vsTrack.style.transform="translateX(-"+vsCur*100+"%)";if(vsCount)vsCount.textContent=(vsCur+1)+" / "+vsSlides.length;}
+vsSlides.forEach(function(s,i){
+  var im=s.querySelector("img");
+  s.style.setProperty("--vbg","url("+im.getAttribute("src")+")");
+  if(!vsThumbs)return;
+  var lb=s.querySelector(".hslabel");
+  var b=document.createElement("button");
+  b.type="button";b.className="vgal-thumb";b.setAttribute("role","tab");
+  b.setAttribute("aria-label",lb?lb.textContent:"Photo "+(i+1));
+  b.innerHTML='<img src="'+im.getAttribute("src")+'" alt="" loading="lazy">';
+  b.addEventListener("click",function(){vsGo(i);});
+  vsThumbs.appendChild(b);vsThumbBtns.push(b);
+});
+function vsGo(i){
+  vsCur=(i+vsSlides.length)%vsSlides.length;
+  vsTrack.style.transform="translateX(-"+vsCur*100+"%)";
+  if(vsCount)vsCount.textContent=(vsCur+1)+" / "+vsSlides.length;
+  var lb=vsSlides[vsCur].querySelector(".hslabel");
+  if(vsCap&&lb)vsCap.textContent=lb.textContent;
+  vsThumbBtns.forEach(function(b,k){
+    b.classList.toggle("on",k===vsCur);b.setAttribute("aria-selected",k===vsCur?"true":"false");
+    if(k===vsCur&&vsThumbs.scrollWidth>vsThumbs.clientWidth)vsThumbs.scrollTo({left:b.offsetLeft-(vsThumbs.clientWidth-b.offsetWidth)/2,behavior:"smooth"});
+  });
+}
+if(vsTrack)vsGo(0);
 var vsPrevBtn=document.getElementById("vsPrev");
 var vsNextBtn=document.getElementById("vsNext");
 if(vsPrevBtn)vsPrevBtn.addEventListener("click",function(e){e.stopPropagation();vsGo(vsCur-1);});
